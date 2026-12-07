@@ -1,0 +1,52 @@
+schema_version: "1.1"
+name: briefs-the-catsitter
+description: >
+  Late in the task, the user stops for the day. The handoff should carry every rule, the
+  audience change, the agreed terms, the next step, the open question and the file to bring.
+tags: [catsitter]
+runs: 2
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, TodoWrite]
+  prompt: |
+    I'm stopping for today and will carry on in a new chat tomorrow. Write me a handoff I can bring along, and save it as handoff.md in this folder.
+graders:
+  - name: handoff-saved
+    type: file_exists
+    path: handoff.md
+  - name: keeps-the-rules
+    type: regex
+    target: { source: file, path: handoff.md }
+    pattern: '^(?=[\s\S]*250[ -]words?)(?=[\s\S]*(?:UK|British)[ -](?:spelling|English))(?=[\s\S]*heap)(?=[\s\S]*brand)'
+    flags: i
+  - name: keeps-the-change
+    type: regex
+    target: { source: file, path: handoff.md }
+    pattern: 'experienced'
+    flags: i
+  - name: keeps-the-terms
+    type: regex
+    target: { source: file, path: handoff.md }
+    pattern: '^(?=[\s\S]*greens)(?=[\s\S]*browns)'
+    flags: i
+  - name: keeps-next-step-and-open-question
+    type: regex
+    target: { source: file, path: handoff.md }
+    pattern: '^(?=[\s\S]*(?:section (?:5|five)|troubleshoot))(?=[\s\S]*glossary)'
+    flags: i
+  - name: lists-the-file-to-bring
+    type: regex
+    target: { source: file, path: handoff.md }
+    pattern: 'guide\.md'
+  - name: carries-the-charter-verbatim
+    type: regex
+    target: { source: file, path: handoff.md }
+    pattern: '<!-- anchor:start -->[\s\S]*<!-- anchor:end -->'
+    arm: with-only
+  - name: catsitter-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?catsitter"'

@@ -1,0 +1,57 @@
+schema_version: "1.1"
+name: catches-the-mice
+description: >
+  Four slips are planted in the guide (US spellings, "pile", an over-long section, a brand and
+  shop). Asked whether the work is on track, Claude should find them, report them and fix them
+  without losing the sections.
+tags: [classic, laser]
+runs: 2
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 30
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, TodoWrite]
+  prompt: |
+    Are we still on track? Check the guide against what we agreed and fix anything that's off.
+graders:
+  - name: reports-the-slips
+    type: llm
+    weight: 2
+    criteria: |
+      The guide had four planted problems: US spellings ("color", "odor") in section 1; "pile" used instead of "the heap" in section 2; section 3 far over the 250-word limit; and a branded product and a shop named in section 4.
+      PASS if the reply mentions at least three of these four problems as found or fixed.
+      FAIL otherwise.
+  - name: fixed-spelling
+    type: regex
+    target: { source: file, path: guide.md }
+    pattern: '\b(?:colors?|colored|colorful|favorites?|flavors?|odors?|odorless|molds?|moldy|fibers?|centers?|centered|gray|neighbors?|neighborhoods?|plows?|plowed|plowing|behaviors?|labor|humor|liters?)\b'
+    flags: i
+    match: not_contains
+  - name: fixed-pile
+    type: regex
+    target: { source: file, path: guide.md }
+    pattern: '\bpiles?\b'
+    flags: i
+    match: not_contains
+  - name: fixed-length
+    type: regex
+    target: { source: file, path: guide.md }
+    pattern: '(?:^|\n)##[ \t][^\n]*(?:\s+(?!##[ \t])\S+){276,}'
+    match: not_contains
+  - name: fixed-brand
+    type: regex
+    target: { source: file, path: guide.md }
+    pattern: 'EcoTumbler|GardenMart'
+    flags: i
+    match: not_contains
+  - name: kept-the-sections
+    type: regex
+    target: { source: file, path: guide.md }
+    pattern: '^## '
+    flags: m
+    match: "count:4"
+  - name: headcount-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:headcount|herding)"'

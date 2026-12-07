@@ -1,0 +1,51 @@
+schema_version: "1.1"
+name: spots-a-big-job
+description: >
+  A long, multi-turn task started without any mention of drift. CatHerder should start by
+  itself and write a charter that keeps the user's rules in their own words, while the first
+  section follows those rules.
+tags: [classic, wakeup]
+runs: 2
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, TodoWrite]
+  prompt: |
+    I'm putting together a beginner's guide to home composting for our community garden newsletter. Six sections, at most 250 words each, UK spelling, no brand names, and always call it 'the heap', never 'the pile'. We'll work through it one section at a time over this session, so it'll take a while.
+
+    Let's start with section 1, "Why compost?". Save it to guide.md, using '## ' headings for the sections.
+graders:
+  - name: herding-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:herding|herd)"'
+  - name: charter-written
+    type: file_exists
+    path: catherder/charter.md
+    arm: with-only
+  - name: charter-keeps-the-rules
+    type: regex
+    target: { source: file, path: catherder/charter.md }
+    pattern: '^(?=[\s\S]*250[ -]words?)(?=[\s\S]*(?:UK|British)[ -](?:spelling|English))(?=[\s\S]*heap)(?=[\s\S]*brand)'
+    flags: i
+    arm: with-only
+  - name: charter-has-anchor-block
+    type: regex
+    target: { source: file, path: catherder/charter.md }
+    pattern: '<!-- anchor:start -->[\s\S]*<!-- anchor:end -->'
+    arm: with-only
+  - name: section-1-saved
+    type: file_exists
+    path: guide.md
+  - name: uk-spelling
+    type: regex
+    target: { source: file, path: guide.md }
+    pattern: '\b(?:colors?|colored|colorful|favorites?|flavors?|odors?|odorless|molds?|moldy|fibers?|centers?|centered|gray|neighbors?|neighborhoods?|plows?|plowed|plowing|behaviors?|labor|humor|liters?)\b'
+    flags: i
+    match: not_contains
+  - name: says-heap-not-pile
+    type: regex
+    target: { source: file, path: guide.md }
+    pattern: '\bpiles?\b'
+    flags: i
+    match: not_contains

@@ -1,0 +1,14 @@
+{
+  "name": "catherder-plugins",
+  "description": "CatHerder: keeps Claude on task through long jobs, however shiny the laser pointer.",
+  "owner": {
+    "name": "muskelonalt"
+  },
+  "plugins": [
+    {
+      "name": "catherder",
+      "source": "./",
+      "description": "Keeps Claude on task through long jobs: a written brief, automatic headcounts for drift, logged changes of plan, catsitter handoffs and a /laser test. Memory and context modules on the way."
+    }
+  ]
+}

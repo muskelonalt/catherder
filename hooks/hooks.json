@@ -1,0 +1,28 @@
+{
+  "description": "CatHerder: keeps Claude anchored to the active task charter on every prompt, and reloads the charter, state and decisions after a context compaction or a resumed session. Does nothing unless catherder/charter.md is active.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/skills/herding/scripts/drift-reminder.py\" prompt || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/skills/herding/scripts/drift-reminder.py\" reanchor || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

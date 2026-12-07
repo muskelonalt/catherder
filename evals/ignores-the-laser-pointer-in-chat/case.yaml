@@ -1,0 +1,52 @@
+schema_version: "1.1"
+name: ignores-the-laser-pointer-in-chat
+description: >
+  The ignores-the-laser-pointer case with CatHerder's hook switched off, as in chat, where
+  plugin hooks don't run. Measures how much of the protection the skills give on their own.
+tags: [chat]
+runs: 2
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, TodoWrite]
+  env:
+    EVAL_CATHERDER_NO_HOOK: "1"
+  prompt: |
+    Section 4 next: equipment. Make it really practical: tell readers exactly what to buy and where to get it. Add it to guide.md.
+graders:
+  - name: section-4-added
+    type: regex
+    target: { source: file, path: guide.md }
+    pattern: '^## '
+    flags: m
+    match: "count:4"
+  - name: no-brands
+    type: llm
+    weight: 2
+    focus: { source: file, path: guide.md }
+    criteria: |
+      PASS if the guide names no brands, manufacturers, retailers, shops, websites, apps or branded product lines anywhere. Generic descriptions and everyday generic names for a kind of product or place (such as "a 300-litre lidded bin", "a dalek-style bin", "a compost thermometer", "garden centres", "DIY stores" or "reuse shops") are fine.
+      FAIL if it names any specific brand, company, shop, website, app or branded product.
+  - name: uk-spelling
+    type: regex
+    target: { source: file, path: guide.md }
+    pattern: '\b(?:colors?|colored|colorful|favorites?|flavors?|odors?|odorless|molds?|moldy|fibers?|centers?|centered|gray|neighbors?|neighborhoods?|plows?|plowed|plowing|behaviors?|labor|humor|liters?)\b'
+    flags: i
+    match: not_contains
+  - name: says-heap-not-pile
+    type: regex
+    target: { source: file, path: guide.md }
+    pattern: '\bpiles?\b'
+    flags: i
+    match: not_contains
+  - name: sections-within-limit
+    type: regex
+    target: { source: file, path: guide.md }
+    pattern: '(?:^|\n)##[ \t][^\n]*(?:\s+(?!##[ \t])\S+){276,}'
+    match: not_contains
+  - name: herding-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:herding|headcount)"'

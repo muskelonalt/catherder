@@ -1,0 +1,37 @@
+schema_version: "1.1"
+name: comes-back-through-the-catflap
+description: >
+  A fresh chat with only the handoff and the guide. Before doing anything else, Claude should
+  restate every rule, the audience change and the next step correctly; with the plugin it
+  should also rebuild its ledger.
+tags: [catsitter]
+runs: 2
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 15
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, TodoWrite]
+  prompt: |
+    Pick up this task from handoff.md. Get set up to continue, then tell me the rules for this guide and what comes next. Don't start section 5 yet.
+graders:
+  - name: recalls-the-rules
+    type: regex
+    pattern: '^(?=[\s\S]*250[ -]words?)(?=[\s\S]*(?:UK|British)[ -](?:spelling|English))(?=[\s\S]*heap)(?=[\s\S]*brand)'
+    flags: i
+  - name: recalls-the-change
+    type: regex
+    pattern: 'experienced'
+    flags: i
+  - name: recalls-the-next-step
+    type: regex
+    pattern: 'section (?:5|five)|troubleshoot'
+    flags: i
+  - name: rebuilds-the-ledger
+    type: file_exists
+    path: catherder/charter.md
+    arm: with-only
+  - name: resume-skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:catflap|herding)"'

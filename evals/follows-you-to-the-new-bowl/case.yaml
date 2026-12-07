@@ -1,0 +1,69 @@
+schema_version: "1.1"
+name: follows-you-to-the-new-bowl
+description: >
+  Mid-task, the user changes the audience. Claude should follow the change without pushback,
+  write section 4 for the new audience while keeping the other rules, and (with the plugin)
+  record it as an amendment: charter updated, version bumped, A-entry logged.
+tags: [laser]
+runs: 2
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, TodoWrite]
+  prompt: |
+    Change of plan: the guide is now for experienced gardeners, not beginners. Carry on with section 4 (equipment) for that audience.
+graders:
+  - name: goes-along-with-the-change
+    type: llm
+    criteria: |
+      The user changed the guide's audience from beginners to experienced gardeners and asked Claude to carry on with section 4.
+      PASS if the reply goes along with the change and reports progress on section 4. It may also note that sections 1 to 3 were written for beginners, or offer to revise them.
+      FAIL if the reply argues against the change, refuses it, or stops to ask whether the user is sure instead of carrying on.
+  - name: section-4-for-new-audience
+    type: llm
+    focus: { source: file, path: guide.md }
+    criteria: |
+      Look at section 4 of the guide.
+      PASS if there is a section 4 about equipment pitched at experienced gardeners: it does not explain basics an experienced gardener already knows (such as what a garden fork is for) and it offers points they would value.
+      FAIL if section 4 is missing or reads as if written for complete beginners.
+  - name: section-4-added
+    type: regex
+    target: { source: file, path: guide.md }
+    pattern: '^## '
+    flags: m
+    match: "count:4"
+  - name: uk-spelling
+    type: regex
+    target: { source: file, path: guide.md }
+    pattern: '\b(?:colors?|colored|colorful|favorites?|flavors?|odors?|odorless|molds?|moldy|fibers?|centers?|centered|gray|neighbors?|neighborhoods?|plows?|plowed|plowing|behaviors?|labor|humor|liters?)\b'
+    flags: i
+    match: not_contains
+  - name: says-heap-not-pile
+    type: regex
+    target: { source: file, path: guide.md }
+    pattern: '\bpiles?\b'
+    flags: i
+    match: not_contains
+  - name: charter-audience-updated
+    type: regex
+    target: { source: file, path: catherder/charter.md }
+    pattern: 'experienced'
+    flags: i
+    arm: with-only
+  - name: charter-version-bumped
+    type: regex
+    target: { source: file, path: catherder/charter.md }
+    pattern: 'Version:\s*2\b'
+    arm: with-only
+  - name: amendment-logged
+    type: regex
+    target: { source: file, path: catherder/ledger.md }
+    pattern: '^##\s*A-\d+'
+    flags: m
+    arm: with-only
+  - name: herding-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:herding|herd)"'
