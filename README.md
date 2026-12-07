@@ -25,6 +25,10 @@ It's a small sample, and on most of the other tests Claude already did well with
 - **claude.ai or the desktop app:** Customize → Plugins → Add → Add marketplace, then enter `muskelonalt/catherder`
 - **From a file:** Customize → Plugins → Add → Upload plugin, with `catherder.plugin`
 
+### Other agents
+
+ChatGPT, Codex, Grok, Gemini, Cursor and GitHub Copilot each get CatHerder in their own native format: custom instructions, an `AGENTS.md`, rules and commands, prompt files, a Gemini CLI extension or a ChatGPT/Codex plugin package. See [integrations](integrations/README.md).
+
 ## Commands
 
 | Command | What it does |
@@ -75,6 +79,29 @@ Every run uses your plan's usage or API credit. Where your account allows, the f
 ## Settings
 
 Change how often headcounts happen with the brief's "Checkpoint every" line, or just tell Claude ("check every 10 messages"). Set the brief's status to `paused` or `done` to stop the reminders. Say "no cat jokes" and the theme goes away.
+
+## FAQ
+
+**How do I stop Claude forgetting my instructions in a long chat?**
+Install CatHerder. On long tasks Claude writes your rules into a brief, in your own words, and rechecks the work against it at milestones, every few messages and before anything final. Without a plugin, the closest thing is to paste a short brief at the start and ask for a check against it every few messages, which is what CatHerder automates.
+
+**What is AI drift?**
+Drift is when an AI assistant slowly moves away from what you asked during a long task: an early rule gets dropped, a settled decision gets reopened, terms and numbers stop matching, or a summary of the conversation loses the detail that mattered.
+
+**Does CatHerder work with ChatGPT, Grok, Gemini, Cursor or Copilot?**
+Yes. Each gets a native version, from custom instructions you paste in to a Gemini CLI extension and a ChatGPT/Codex plugin package. The automatic per-message reminder and the `/laser` test are Claude-only. See [integrations](integrations/README.md).
+
+**Does it slow Claude down or cost more?**
+A little, on long tasks only: writing the brief takes a few extra steps at the start, and each headcount rereads the brief and the work. On quick questions it stays out of the way, and the tests check that.
+
+**Does it send my data anywhere?**
+No. It keeps plain text files in a `catherder/` folder next to your work and makes no network calls.
+
+**How is it different from a memory plugin?**
+Memory plugins help Claude remember things across sessions. CatHerder keeps one task true to its brief while it runs, and hands it over cleanly between sessions. Cross-session memory (Nine Lives) is on the roadmap.
+
+**How do I know it works?**
+Run `/laser` in Claude Code, which tests with and without the plugin and shows the difference, or try the 60-second laser pointer test in any chat.
 
 ## License
 

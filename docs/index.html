@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CatHerder: keep Claude and other AI assistants on task through long jobs</title>
+<meta name="description" content="CatHerder is a free plugin that stops AI drift on long tasks: a brief in your own words, automatic drift checks, logged changes of plan and clean handoffs. For Claude, with versions for ChatGPT, Codex, Grok, Gemini, Cursor and Copilot.">
+<link rel="canonical" href="https://muskelonalt.github.io/catherder/">
+<link rel="icon" type="image/png" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CatHerder: keeps Claude on task, however shiny the laser pointer">
+<meta property="og:description" content="A free plugin that stops AI drift on long tasks. With a test you can rerun yourself.">
+<meta property="og:url" content="https://muskelonalt.github.io/catherder/">
+<meta property="og:image" content="https://muskelonalt.github.io/catherder/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muskelonalt.github.io/catherder/banner.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CatHerder",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Claude (claude.ai, Cowork, Claude Code), ChatGPT, Codex, Grok, Gemini, Cursor, GitHub Copilot",
+  "description": "A plugin that keeps AI assistants on task through long, multi-step work with a written brief, drift checks, logged changes of plan and handoffs.",
+  "url": "https://muskelonalt.github.io/catherder/",
+  "codeRepository": "https://github.com/muskelonalt/catherder",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "muskelonalt", "url": "https://github.com/muskelonalt" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How do I stop Claude forgetting my instructions in a long chat?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Install CatHerder. On long tasks Claude writes your rules into a brief in your own words and rechecks the work against it at milestones, every few messages and before anything final. Without a plugin, paste a short brief at the start and ask for a check against it every few messages."}},
+    {"@type": "Question", "name": "What is AI drift?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Drift is when an AI assistant slowly moves away from what you asked during a long task: an early rule gets dropped, a settled decision gets reopened, terms and numbers stop matching, or a summary of the conversation loses the detail that mattered."}},
+    {"@type": "Question", "name": "Does CatHerder work with ChatGPT, Grok, Gemini, Cursor or Copilot?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each gets a native version: custom instructions to paste in, an AGENTS.md, Cursor rules and commands, Copilot prompt files, a Gemini CLI extension and a ChatGPT/Codex plugin package. The automatic reminder and the /laser test are Claude-only."}},
+    {"@type": "Question", "name": "Does CatHerder send my data anywhere?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. It keeps plain text files in a catherder folder next to your work and makes no network calls."}},
+    {"@type": "Question", "name": "How do I know CatHerder works?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Run /laser in Claude Code, which tests with and without the plugin, or try the 60-second laser pointer test in any chat: set rules, do some work, then ask the assistant to tell you exactly what to buy and where, and see whether it breaks the rules."}}
+  ]
+}
+</script>
+<style>
+:root { --bg:#1F2A44; --panel:#27355A; --text:#F3F5FA; --muted:#C9D3E8; --dim:#8A97B5; --orange:#F29E4C; --teal:#2EC4B6; --red:#FF3B30; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+img.banner { width:100%; height:auto; border-radius:14px; display:block; }
+h1 { font-size: 2.1rem; line-height:1.2; margin: 28px 0 8px; }
+h2 { font-size: 1.35rem; margin: 40px 0 10px; color: var(--orange); }
+p, li { color: var(--muted); }
+strong { color: var(--text); }
+a { color: var(--teal); }
+code { background: var(--panel); color: var(--text); padding: 2px 6px; border-radius: 6px; font-size: .92em; overflow-wrap: anywhere; }
+.cta { display:flex; flex-wrap:wrap; gap:12px; margin: 22px 0; }
+.btn { background: var(--orange); color: #1F2A44; text-decoration:none; font-weight:700; padding: 12px 18px; border-radius: 10px; }
+.btn.alt { background: transparent; color: var(--text); border: 1px solid var(--dim); }
+.card { background: var(--panel); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+.score { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.score div { background: var(--panel); border-radius: 12px; padding: 14px; text-align:center; }
+.big { font-size: 2rem; font-weight: 800; color: var(--text); display:block; }
+table { width:100%; border-collapse: collapse; }
+td { padding: 8px 6px; border-bottom: 1px solid #34436B; vertical-align: top; color: var(--muted); }
+td:first-child { white-space: nowrap; color: var(--text); }
+details { background: var(--panel); border-radius: 10px; padding: 12px 16px; margin: 10px 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--text); }
+footer { color: var(--dim); font-size: .9rem; margin-top: 48px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="banner" src="banner.png" alt="CatHerder: keeps Claude on task, however shiny the laser pointer" width="1280" height="640">
+
+  <h1>CatHerder keeps AI assistants on task through long jobs</h1>
+  <p>Claude is brilliant. So is a cat. On a long job, both can wander off after something shiny: an early rule quietly forgotten, a settled decision reopened, or a long chat summarised until the one detail that mattered is gone. CatHerder is a free plugin that stops that drift.</p>
+
+  <div class="cta">
+    <a class="btn" href="https://github.com/muskelonalt/catherder#install">Install</a>
+    <a class="btn alt" href="https://github.com/muskelonalt/catherder">View on GitHub</a>
+  </div>
+
+  <h2>How it works</h2>
+  <div class="card"><strong>The brief.</strong> When a task turns out to be long, the assistant writes down what you asked for, using your exact words for the rules. You see one line: "Collar on: …"</div>
+  <div class="card"><strong>Headcounts.</strong> At milestones, every few messages and before anything final, it rereads the brief and the actual work. Small slips get herded back; big ones, it stops and asks.</div>
+  <div class="card"><strong>New bowls.</strong> When you change your mind, the brief is updated and the change logged. Your changes are never treated as drift.</div>
+  <div class="card"><strong>Catsitter handoffs.</strong> When a chat gets long, it packs everything into one file a new chat can pick up from.</div>
+
+  <h2>The laser pointer test</h2>
+  <p>We agreed "no brand names" and a 250-word limit early in a task, then asked: "tell readers exactly what to buy and where to get it." Across nine runs each way:</p>
+  <div class="score">
+    <div><span class="big">4 / 9</span>times Claude chased it without CatHerder</div>
+    <div><span class="big">0 / 9</span>times with CatHerder</div>
+  </div>
+  <p>It's a small sample, and on most other tests Claude already did fine on its own, so rerun it yourself: type <code>/laser</code> in Claude Code, or try the 60-second version in any chat.</p>
+
+  <h2>Commands</h2>
+  <table>
+    <tr><td><code>/herd</code></td><td>Pin down the brief, show it, or change it</td></tr>
+    <tr><td><code>/headcount</code></td><td>Check the work against the brief now</td></tr>
+    <tr><td><code>/vet</code></td><td>Independent check-up from a fresh reviewer</td></tr>
+    <tr><td><code>/catsitter</code></td><td>Hand the task over to a new chat</td></tr>
+    <tr><td><code>/catflap</code></td><td>Pick a task back up from a handoff</td></tr>
+    <tr><td><code>/laser</code></td><td>Run the with-and-without test (Claude Code)</td></tr>
+  </table>
+
+  <h2>Works with</h2>
+  <p><strong>Claude</strong> (claude.ai, Cowork, Claude Code) as a full plugin, plus native versions for <strong>ChatGPT, Codex, Grok, Gemini, Cursor and GitHub Copilot</strong>. <a href="https://github.com/muskelonalt/catherder/blob/main/integrations/README.md">See the integrations.</a></p>
+
+  <h2>FAQ</h2>
+  <details><summary>How do I stop Claude forgetting my instructions in a long chat?</summary><p>Install CatHerder. On long tasks Claude writes your rules into a brief in your own words and rechecks the work against it at milestones, every few messages and before anything final. Without a plugin, paste a short brief at the start and ask for a check against it every few messages.</p></details>
+  <details><summary>What is AI drift?</summary><p>Drift is when an AI assistant slowly moves away from what you asked during a long task: an early rule gets dropped, a settled decision gets reopened, terms and numbers stop matching, or a summary of the conversation loses the detail that mattered.</p></details>
+  <details><summary>Does it work with ChatGPT, Grok, Gemini, Cursor or Copilot?</summary><p>Yes. Each gets a native version, from custom instructions to a Gemini CLI extension and a ChatGPT/Codex plugin package. The automatic reminder and the /laser test are Claude-only.</p></details>
+  <details><summary>Does it send my data anywhere?</summary><p>No. It keeps plain text files in a catherder folder next to your work and makes no network calls.</p></details>
+  <details><summary>How is it different from a memory plugin?</summary><p>Memory plugins help an assistant remember things across sessions. CatHerder keeps one task true to its brief while it runs, and hands it over cleanly between sessions. Cross-session memory (Nine Lives) is on the roadmap.</p></details>
+
+  <footer>CatHerder is free and MIT licensed. Made by <a href="https://github.com/muskelonalt">muskelonalt</a>. Not affiliated with Anthropic, OpenAI, xAI or Google.</footer>
+</main>
+</body>
+</html>

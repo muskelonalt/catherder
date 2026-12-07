@@ -1,0 +1,6 @@
+{
+  "name": "catherder",
+  "version": "0.5.1",
+  "description": "Keeps long tasks on course: a written brief, drift checks (headcounts), logged changes of plan and handoffs.",
+  "contextFileName": "GEMINI.md"
+}

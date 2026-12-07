@@ -1,0 +1,17 @@
+# CatHerder
+
+> CatHerder keeps AI assistants on task through long, multi-step work. On a long task the assistant writes a short brief of the user's request in the user's own words, checks the actual work against it at milestones and before delivery ("headcounts"), logs deliberate changes of plan instead of treating them as drift, and writes handoffs so a new session can continue. It is a free, MIT-licensed plugin for Claude (claude.ai, Cowork, Claude Code), with native versions for ChatGPT, Codex, Grok, Gemini, Cursor and GitHub Copilot.
+
+Commands: /herd (set or show the brief), /headcount (drift check), /vet (independent review), /catsitter (handoff), /catflap (resume), /laser (with-and-without test in Claude Code). It stores plain text files in a catherder/ folder and makes no network calls.
+
+## Docs
+
+- [README](https://github.com/muskelonalt/catherder/blob/main/README.md): what it does, install, commands, test results, FAQ
+- [Integrations](https://github.com/muskelonalt/catherder/blob/main/integrations/README.md): versions for ChatGPT, Codex, Grok, Gemini, Cursor and Copilot
+- [Portable instructions](https://github.com/muskelonalt/catherder/blob/main/integrations/AGENTS.md): the method as an AGENTS.md any agent can follow
+- [Core method](https://github.com/muskelonalt/catherder/blob/main/skills/herding/SKILL.md): the full Claude skill
+
+## Optional
+
+- [Test cases](https://github.com/muskelonalt/catherder/tree/main/evals): eleven evals run with and without the plugin
+- [License](https://github.com/muskelonalt/catherder/blob/main/LICENSE): MIT

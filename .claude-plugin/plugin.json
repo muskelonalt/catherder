@@ -1,7 +1,7 @@
 {
   "name": "catherder",
   "displayName": "CatHerder",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Keeps Claude on task through long jobs, however shiny the laser pointer: a written brief, automatic headcounts for drift, logged changes of plan, catsitter handoffs to a new chat, and a /laser test that shows the difference. Memory and context modules on the way.",
   "author": {
     "name": "muskelonalt",
