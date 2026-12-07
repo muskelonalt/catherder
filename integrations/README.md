@@ -1,5 +1,17 @@
 # CatHerder for other AI agents
 
+## One-line install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/muskelonalt/catherder/main/install.sh | bash
+```
+
+It sets up every AI coding agent it finds: the Claude Code plugin, the Gemini CLI extension, and skills for Codex and other tools that read `~/.agents/skills`. Add `-s -- --project` (as in `... | bash -s -- --project`) inside a project to also add Cursor's rule and commands, Copilot's instructions and prompt files, and an `AGENTS.md` section. It's safe to run again and never deletes your own files.
+
+Apps: in Claude, add the marketplace `muskelonalt/catherder`; in ChatGPT, install CatHerder from the plugin directory once it's listed.
+
+## Details
+
 Each agent gets CatHerder in its own native format. They all share the same method: a written brief, headcounts (drift checks), new-bowl changes of plan, and catsitter handoffs. Only Claude gets the automatic per-message reminder hook and the `/laser` test.
 
 | Agent | What to use | How to install |

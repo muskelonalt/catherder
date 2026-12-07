@@ -27,7 +27,13 @@ It's a small sample, and on most of the other tests Claude already did well with
 
 ### Other agents
 
-ChatGPT, Codex, Grok, Gemini, Cursor and GitHub Copilot each get CatHerder in their own native format: custom instructions, an `AGENTS.md`, rules and commands, prompt files, a Gemini CLI extension or a ChatGPT/Codex plugin package. See [integrations](integrations/README.md).
+One command sets up every AI coding agent on your machine (Claude Code, Gemini CLI, Codex and other Agent Skills readers):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/muskelonalt/catherder/main/install.sh | bash
+```
+
+Add `-s -- --project` inside a project to set up Cursor and GitHub Copilot too. See [integrations](integrations/README.md) for ChatGPT, Gemini and the rest.
 
 ## Commands
 
